@@ -3,23 +3,111 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>My First Website</title>
+    <meta
+      name="description"
+      content="My journey into full-stack web development."
+    />
+    <title>My Development Journey</title>
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
-    <header>
-      <h1>Welcome to My First Website!</h1>
-      <p>I am learning full-stack web development.</p>
+    <nav class="navbar">
+      <div class="logo">MyDevJourney</div>
+
+      <button
+        class="menu-toggle"
+        id="menuToggle"
+        aria-label="Toggle navigation"
+        aria-expanded="false"
+      >
+        ☰
+      </button>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+
+    <header id="home" class="hero">
+      <h1>Welcome to My Development Journey</h1>
+      <p>Learning to build modern websites and applications.</p>
+      <a href="#about" class="hero-button">Discover More</a>
     </header>
 
     <main>
-      <h2>My Full-Stack Development Journey</h2>
-      <p>This is my first website, built with HTML, CSS and JavaScript.</p>
-      <p>My goal is to become a proficient full-stack web and mobile application developer.</p>
+      <section id="about" class="content-section">
+        <h2>About My Journey</h2>
+        <p>
+          I am learning full-stack web development, starting with HTML, CSS and
+          JavaScript.
+        </p>
+      </section>
 
-      <button id="welcomeButton">Click Me</button>
-      <p id="message"></p>
+      <section id="contact" class="content-section">
+        <h2>My Goal</h2>
+        <p>
+          To become a skilled full-stack web and mobile application developer.
+        </p>
+      </section>
+
+      <section id="profile" class="content-section">
+        <h2>My Developer Profile</h2>
+        <p id="profileMessage">
+          Click the button below to see my developer profile.
+        </p>
+        <button id="profileButton" class="profile-button">
+          Display My Profile
+        </button>
+      </section>
+
+      <section id="contact-form" class="content-section">
+        <h2>Contact Me</h2>
+
+        <p>Have a question? Send me a message.</p>
+
+        <form id="contactForm">
+          <div class="form-group">
+            <label for="name">Full Name</label>
+            <input
+              type="text"
+              id="name"
+              placeholder="Enter your full name"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input
+              type="email"
+              id="email"
+              placeholder="Enter your email"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="message">Your Message</label>
+            <textarea
+              id="message"
+              rows="5"
+              placeholder="Write your message"
+              required
+            ></textarea>
+          </div>
+
+          <button type="submit" class="profile-button">Send Message</button>
+
+          <p id="formFeedback" role="status" aria-live="polite"></p>
+        </form>
+      </section>
     </main>
+
+    <footer>
+      <p>&copy; 2026 MyDevJourney. Built while learning.</p>
+    </footer>
 
     <script src="script.js"></script>
   </body>

@@ -1,55 +1,190 @@
-/* General page styling */
+/* 1. Global settings */
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   font-family: Arial, sans-serif;
   background-color: #f4f7fb;
-  color: #333;
+  color: #333333;
   line-height: 1.6;
 }
 
-/* Header section */
-header {
+/* 2. Navigation bar */
+.navbar {
+  background-color: #1f375a;
+  color: #ffffff;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 8%;
+}
+
+.logo {
+  font-size: 22px;
+  font-weight: bold;
+}
+
+.nav-links {
+  display: flex;
+  list-style: none;
+  gap: 30px;
+}
+
+.nav-links a {
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.nav-links a:hover {
+  color: #2f80ed;
+}
+
+/* 3. Hero section */
+.hero {
   background: linear-gradient(135deg, #1f375a, #2f80ed);
-  color: white;
+  color: #ffffff;
   text-align: center;
-  padding: 60px 20px;
+  padding: 100px 20px;
 }
 
-header h1 {
-  font-size: 36px;
-  margin-bottom: 10px;
+.hero h1 {
+  font-size: 42px;
+  margin-bottom: 15px;
 }
 
-header p {
+.hero p {
   font-size: 18px;
+  margin-bottom: 30px;
 }
 
-/* Main content */
+.hero-button {
+  display: inline-block;
+  background-color: #ffffff;
+  color: #1f375a;
+  padding: 12px 28px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.hero-button:hover {
+  background-color: #e8eff8;
+}
+
+/* 4. Main content */
 main {
-  max-width: 800px;
+  max-width: 1100px;
   margin: 50px auto;
-  padding: 30px;
-  background-color: white;
-  border-radius: 12px;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+  padding: 0 20px;
 }
 
-main h2 {
+.content-section {
+  background-color: #ffffff;
+  padding: 35px;
+  margin-bottom: 25px;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+}
+
+.content-section h2 {
   color: #1f375a;
   margin-bottom: 15px;
 }
 
-main p {
-  margin-bottom: 20px;
+/* 5. Footer */
+footer {
+  background-color: #1f375a;
+  color: #ffffff;
+  text-align: center;
+  padding: 25px 15px;
 }
 
-/* Button styling */
-button {
+/* 6. Responsive design */
+@media (max-width: 768px) {
+  .navbar {
+    flex-direction: column;
+    gap: 15px;
+    padding: 20px;
+  }
+
+  .nav-links {
+    gap: 18px;
+  }
+
+  .hero {
+    padding: 70px 20px;
+  }
+
+  .hero h1 {
+    font-size: 30px;
+  }
+
+  .hero p {
+    font-size: 16px;
+  }
+
+  .content-section {
+    padding: 25px;
+  }
+}
+
+@media (max-width: 400px) {
+  .nav-links {
+    gap: 12px;
+  }
+
+  .logo {
+    font-size: 20px;
+  }
+
+  .hero h1 {
+    font-size: 26px;
+  }
+}
+
+/* Mobile navigation button */
+.menu-toggle {
+  display: none;
+  background: transparent;
+  color: white;
+  border: none;
+  font-size: 28px;
+  cursor: pointer;
+}
+
+/* Mobile navigation */
+@media (max-width: 768px) {
+  .navbar {
+    position: relative;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+
+  .nav-links {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    padding: 15px 0;
+  }
+
+  .nav-links.active {
+    display: flex;
+  }
+}
+
+/* Developer profile button */
+.profile-button {
   background-color: #2f80ed;
   color: white;
   border: none;
@@ -57,10 +192,45 @@ button {
   border-radius: 6px;
   font-size: 16px;
   cursor: pointer;
-  transition: background-color 0.3s;
+  margin-top: 15px;
 }
 
-button:hover {
+.profile-button:hover {
   background-color: #1f375a;
 }
- 
+
+//form styles
+
+/* Contact form */
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: bold;
+  color: #1f375a;
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #cccccc;
+  border-radius: 6px;
+  font-family: Arial, sans-serif;
+  font-size: 16px;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: #2f80ed;
+  box-shadow: 0 0 0 2px rgba(47, 128, 237, 0.15);
+}
+
+#formFeedback {
+  margin-top: 15px;
+  font-weight: bold;
+}
