@@ -184,7 +184,8 @@ footer {
 }
 
 /* Developer profile button */
-.profile-button {
+.profile-button,
+.backend-check-button {
   background-color: #2f80ed;
   color: white;
   border: none;
@@ -195,7 +196,8 @@ footer {
   margin-top: 15px;
 }
 
-.profile-button:hover {
+.profile-button:hover,
+.backend-check-button:hover {
   background-color: #1f375a;
 }
 

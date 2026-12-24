@@ -111,3 +111,22 @@ contactForm.addEventListener("submit", function (event) {
   // Clear the form
   contactForm.reset();
 });
+
+// Connect frontend to backend
+const checkBackendButton = document.getElementById("checkBackendButton");
+const backendStatus = document.getElementById("backendStatus");
+
+checkBackendButton.addEventListener("click", async () => {
+  backendStatus.textContent = "Checking backend connection...";
+
+  try {
+    const response = await fetch("http://localhost:3000/api/status");
+
+    const data = await response.json();
+
+    backendStatus.textContent = `Application: ${data.application} | Status: ${data.status} | ${data.message}`;
+  } catch (error) {
+    backendStatus.textContent = "Unable to connect to the backend server.";
+    console.error("Backend connection error:", error);
+  }
+});
